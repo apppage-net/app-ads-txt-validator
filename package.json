@@ -1,0 +1,18 @@
+{
+  "name": "app-ads-txt-validator",
+  "version": "1.0.0",
+  "description": "Check a mobile app's app-ads.txt the way AdMob and other ad networks read it. CLI, library and GitHub Action.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": "./src/index.js",
+  "bin": { "app-ads-txt-validator": "bin/cli.js" },
+  "files": ["bin", "src"],
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test" },
+  "keywords": ["app-ads.txt", "ads.txt", "admob", "iab", "mobile", "android", "ios", "validator", "lint", "github-action"],
+  "homepage": "https://apppage.net/tools/app-ads-txt-checker",
+  "repository": { "type": "git", "url": "git+https://github.com/OWNER/app-ads-txt-validator.git" },
+  "bugs": "https://github.com/OWNER/app-ads-txt-validator/issues",
+  "author": "AppPage.net <info@apppage.net> (https://apppage.net)",
+  "license": "MIT"
+}

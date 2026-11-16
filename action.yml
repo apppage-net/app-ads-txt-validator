@@ -1,0 +1,42 @@
+name: 'app-ads.txt validator'
+description: 'Fail the build when your app-ads.txt is missing, unreachable or would be rejected by AdMob and other ad networks.'
+author: 'AppPage.net'
+branding:
+  icon: 'check-circle'
+  color: 'green'
+inputs:
+  website:
+    description: 'Developer website (example.com), Google Play package name or App Store id. Use either this or file.'
+    required: false
+  file:
+    description: 'Path to a local app-ads.txt to validate instead of fetching one.'
+    required: false
+  pub:
+    description: 'Your AdMob publisher id (pub-...); the check fails if it is not listed as DIRECT.'
+    required: false
+  expect:
+    description: 'Records that must be present, one per line.'
+    required: false
+  strict:
+    description: 'Fail on warnings too (true/false).'
+    required: false
+    default: 'false'
+runs:
+  using: 'composite'
+  steps:
+    - shell: bash
+      env:
+        INPUT_WEBSITE: ${{ inputs.website }}
+        INPUT_FILE: ${{ inputs.file }}
+        INPUT_PUB: ${{ inputs.pub }}
+        INPUT_EXPECT: ${{ inputs.expect }}
+        INPUT_STRICT: ${{ inputs.strict }}
+      run: |
+        args=()
+        if [ -n "$INPUT_FILE" ]; then args+=(--file "$INPUT_FILE"); else args+=("$INPUT_WEBSITE"); fi
+        if [ -n "$INPUT_PUB" ]; then args+=(--pub "$INPUT_PUB"); fi
+        if [ "$INPUT_STRICT" = "true" ]; then args+=(--strict); fi
+        while IFS= read -r line; do
+          [ -n "${line// }" ] && args+=(--expect "$line")
+        done <<< "$INPUT_EXPECT"
+        node "$GITHUB_ACTION_PATH/bin/cli.js" "${args[@]}"

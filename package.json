@@ -11,8 +11,8 @@
   "scripts": { "test": "node --test" },
   "keywords": ["app-ads.txt", "ads.txt", "admob", "iab", "mobile", "android", "ios", "validator", "lint", "github-action"],
   "homepage": "https://apppage.net/tools/app-ads-txt-checker",
-  "repository": { "type": "git", "url": "git+https://github.com/OWNER/app-ads-txt-validator.git" },
-  "bugs": "https://github.com/OWNER/app-ads-txt-validator/issues",
+  "repository": { "type": "git", "url": "git+https://github.com/apppage-net/app-ads-txt-validator.git" },
+  "bugs": "https://github.com/apppage-net/app-ads-txt-validator/issues",
   "author": "AppPage.net <info@apppage.net> (https://apppage.net)",
   "license": "MIT"
 }

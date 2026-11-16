@@ -78,7 +78,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: OWNER/app-ads-txt-validator@v1
+      - uses: apppage-net/app-ads-txt-validator@v1
         with:
           website: example.com
           pub: pub-1234567890123456
@@ -90,7 +90,7 @@ Or validate the file in your repository before it is deployed:
 
 ```yaml
       - uses: actions/checkout@v4
-      - uses: OWNER/app-ads-txt-validator@v1
+      - uses: apppage-net/app-ads-txt-validator@v1
         with:
           file: public/app-ads.txt
           pub: pub-1234567890123456

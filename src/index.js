@@ -154,7 +154,7 @@ async function fetchText(url, timeoutMs) {
   const res = await fetch(url, {
     redirect: 'follow',
     signal: AbortSignal.timeout(timeoutMs),
-    headers: { 'User-Agent': 'app-ads-txt-validator (+https://github.com/apppage/app-ads-txt-validator)' },
+    headers: { 'User-Agent': 'app-ads-txt-validator (+https://github.com/apppage-net/app-ads-txt-validator)' },
   });
   const reader = res.body?.getReader();
   const chunks = [];

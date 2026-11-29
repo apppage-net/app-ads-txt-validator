@@ -131,6 +131,11 @@ at the root, [AppPage.net](https://apppage.net/tools/app-ads-txt-hosting) hosts
 `app-ads.txt` for free together with an app website, privacy policy and
 account deletion page.
 
+## Related
+
+- [aso-skills](https://github.com/apppage-net/aso-skills): agent skills for ASO and app launch; its `app-ads-txt` skill uses this validator to diagnose and fix the file
+- [apppage-mcp](https://github.com/apppage-net/apppage-mcp): MCP server with Google Play and App Store data
+
 ## License
 
 MIT. Made by [AppPage.net](https://apppage.net), free websites, privacy
